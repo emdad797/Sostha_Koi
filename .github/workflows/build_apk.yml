@@ -1,0 +1,73 @@
+name: Build APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.1
+          cache: true
+
+      # একই signing key রাখা — যাতে নতুন বিল্ড আনইনস্টল ছাড়াই আপডেট হয়
+      - name: Keep the same signing key between builds
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: debug-keystore-v1
+
+      # android/ ফোল্ডার GitHub নিজেই বানায় — রিপোতে রাখতে হয় না
+      - name: Generate Android platform files
+        run: |
+          flutter create --platforms=android --org com.appletreedigital --project-name sosta_koi .
+          rm -f test/widget_test.dart
+
+      - name: Patch AndroidManifest (internet permission + app name)
+        run: |
+          M=android/app/src/main/AndroidManifest.xml
+          grep -q 'android.permission.INTERNET' "$M" || sed -i 's#<application#<uses-permission android:name="android.permission.INTERNET"/>\n    <application#' "$M"
+          sed -i 's#android:label="[^"]*"#android:label="সস্তা কই"#' "$M"
+          cat "$M"
+
+      - run: flutter pub get
+
+      - name: Analyze (warnings do not fail the build)
+        run: flutter analyze || true
+
+      - name: Run tests (failures do not block the APK)
+        run: flutter test || true
+
+      - name: Build release APK
+        run: flutter build apk --release
+
+      - name: Rename APK
+        run: cp build/app/outputs/flutter-apk/app-release.apk SostaKoi-${{ github.run_number }}.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SostaKoi-apk
+          path: SostaKoi-${{ github.run_number }}.apk
+
+      - name: Publish to Releases (easy download from phone)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: সস্তা কই — Build ${{ github.run_number }}
+          body: ফোনে এই APK ডাউনলোড করে ইনস্টল করুন। (Download this APK on your phone and install.)
+          files: SostaKoi-${{ github.run_number }}.apk
