@@ -84,5 +84,4 @@ jobs:
           tag_name: build-${{ github.run_number }}
           name: সস্তা কই — Build ${{ github.run_number }}
           body: ফোনে এই APK ডাউনলোড করে ইনস্টল করুন। (Download this APK on your phone and install.)
-          files: SostaKoi-${{ github.run_number }}.apkyour phone and install.)
           files: SostaKoi-${{ github.run_number }}.apk
