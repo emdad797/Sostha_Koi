@@ -1,0 +1,214 @@
+{
+  "version": 1,
+  "note": "adapter: woocommerce | shopify | opencart | html_selectors | daraz | json_api | auto | generic. 'auto' = অ্যাপ নিজে প্ল্যাটফর্ম চিনে নেবে। categories: electronics, grocery, books, beauty, fashion, home, general (general = সব ধরনের পণ্য)।",
+  "sites": [
+    {
+      "id": "daraz",
+      "name": "Daraz",
+      "baseUrl": "https://www.daraz.com.bd",
+      "adapter": "daraz",
+      "categories": ["general"],
+      "priority": 100,
+      "notes": "Best effort; captcha দিলে গভীর মোডে গুগল সার্চ দিয়ে খোঁজা হয়"
+    },
+    {
+      "id": "startech",
+      "name": "Star Tech",
+      "baseUrl": "https://www.startech.com.bd",
+      "adapter": "html_selectors",
+      "searchUrl": "https://www.startech.com.bd/product/search?search={q}",
+      "selectors": {
+        "item": ".p-item",
+        "title": ".p-item-name a",
+        "link": ".p-item-name a",
+        "price": ".p-item-price .price-new, .p-item-price span",
+        "oldPrice": ".p-item-price .price-old",
+        "image": ".p-item-img img"
+      },
+      "categories": ["electronics"],
+      "priority": 95
+    },
+    {
+      "id": "ryans",
+      "name": "Ryans Computers",
+      "baseUrl": "https://www.ryans.com",
+      "adapter": "auto",
+      "searchUrl": "https://www.ryans.com/search?q={q}",
+      "categories": ["electronics"],
+      "priority": 90,
+      "notes": "unverified"
+    },
+    {
+      "id": "techland",
+      "name": "Techland BD",
+      "baseUrl": "https://www.techlandbd.com",
+      "adapter": "auto",
+      "categories": ["electronics"],
+      "priority": 85,
+      "notes": "unverified"
+    },
+    {
+      "id": "pickaboo",
+      "name": "Pickaboo",
+      "baseUrl": "https://www.pickaboo.com",
+      "adapter": "auto",
+      "categories": ["electronics", "home"],
+      "priority": 85,
+      "notes": "unverified"
+    },
+    {
+      "id": "applegadgets",
+      "name": "Apple Gadgets",
+      "baseUrl": "https://www.applegadgetsbd.com",
+      "adapter": "auto",
+      "categories": ["electronics"],
+      "priority": 80,
+      "notes": "unverified"
+    },
+    {
+      "id": "gadgetandgear",
+      "name": "Gadget & Gear",
+      "baseUrl": "https://gadgetandgear.com",
+      "adapter": "auto",
+      "categories": ["electronics"],
+      "priority": 78,
+      "notes": "unverified"
+    },
+    {
+      "id": "sumashtech",
+      "name": "Sumash Tech",
+      "baseUrl": "https://www.sumashtech.com",
+      "adapter": "auto",
+      "categories": ["electronics"],
+      "priority": 75,
+      "notes": "unverified"
+    },
+    {
+      "id": "potakait",
+      "name": "Potaka IT",
+      "baseUrl": "https://www.potakait.com",
+      "adapter": "auto",
+      "categories": ["electronics"],
+      "priority": 72,
+      "notes": "unverified"
+    },
+    {
+      "id": "waltonplaza",
+      "name": "Walton Plaza",
+      "baseUrl": "https://waltonplaza.com.bd",
+      "adapter": "auto",
+      "categories": ["electronics", "home"],
+      "priority": 70,
+      "notes": "unverified"
+    },
+    {
+      "id": "transcom",
+      "name": "Transcom Digital",
+      "baseUrl": "https://www.transcomdigital.com",
+      "adapter": "auto",
+      "categories": ["electronics", "home"],
+      "priority": 68,
+      "notes": "unverified"
+    },
+    {
+      "id": "bestelectronics",
+      "name": "Best Electronics",
+      "baseUrl": "https://www.bestelectronics.com.bd",
+      "adapter": "auto",
+      "categories": ["electronics", "home"],
+      "priority": 65,
+      "notes": "unverified"
+    },
+    {
+      "id": "singer",
+      "name": "Singer Bangladesh",
+      "baseUrl": "https://www.singerbd.com",
+      "adapter": "auto",
+      "categories": ["electronics", "home"],
+      "priority": 62,
+      "notes": "unverified"
+    },
+    {
+      "id": "chaldal",
+      "name": "Chaldal",
+      "baseUrl": "https://chaldal.com",
+      "adapter": "auto",
+      "categories": ["grocery", "beauty", "home"],
+      "priority": 80,
+      "notes": "unverified"
+    },
+    {
+      "id": "shwapno",
+      "name": "Shwapno",
+      "baseUrl": "https://www.shwapno.com",
+      "adapter": "auto",
+      "categories": ["grocery", "beauty", "home"],
+      "priority": 70,
+      "notes": "unverified"
+    },
+    {
+      "id": "othoba",
+      "name": "Othoba",
+      "baseUrl": "https://www.othoba.com",
+      "adapter": "auto",
+      "categories": ["general"],
+      "priority": 60,
+      "notes": "unverified"
+    },
+    {
+      "id": "rokomari",
+      "name": "Rokomari",
+      "baseUrl": "https://www.rokomari.com",
+      "adapter": "auto",
+      "searchUrl": "https://www.rokomari.com/search?term={q}",
+      "categories": ["books", "electronics", "beauty"],
+      "priority": 75,
+      "notes": "unverified"
+    },
+    {
+      "id": "shajgoj",
+      "name": "Shajgoj",
+      "baseUrl": "https://shop.shajgoj.com",
+      "adapter": "auto",
+      "categories": ["beauty"],
+      "priority": 70,
+      "notes": "unverified"
+    },
+    {
+      "id": "ajkerdeal",
+      "name": "AjkerDeal",
+      "baseUrl": "https://ajkerdeal.com",
+      "adapter": "auto",
+      "categories": ["general"],
+      "priority": 55,
+      "notes": "unverified"
+    },
+    {
+      "id": "priyoshop",
+      "name": "PriyoShop",
+      "baseUrl": "https://priyoshop.com",
+      "adapter": "auto",
+      "categories": ["general"],
+      "priority": 50,
+      "notes": "unverified"
+    },
+    {
+      "id": "bagdoom",
+      "name": "Bagdoom",
+      "baseUrl": "https://www.bagdoom.com",
+      "adapter": "auto",
+      "categories": ["general"],
+      "priority": 50,
+      "notes": "unverified"
+    },
+    {
+      "id": "kiksha",
+      "name": "Kiksha",
+      "baseUrl": "https://www.kiksha.com",
+      "adapter": "auto",
+      "categories": ["general"],
+      "priority": 45,
+      "notes": "unverified"
+    }
+  ]
+}
